@@ -1,0 +1,316 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&display=swap");
+
+@font-face {
+  font-family: "ChicagoFLF";
+  src: url("/fonts/chicago/ChicagoFLF.woff2") format("woff2"),
+    url("/fonts/chicago/ChicagoFLF.woff") format("woff"),
+    url("/fonts/chicago/ChicagoFLF.ttf") format("ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AdvercaseFont-Regular";
+  src: url("/fonts/advercase/AdvercaseFont-Regular.woff2") format("woff2"),
+    url("/fonts/advercase/AdvercaseFont-Regular.woff") format("woff"),
+    url("/fonts/advercase/AdvercaseFont-Regular.ttf") format("ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* fonts must be listed before @import "tailwindcss" */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --var-sazerac: #fff3df;
+  --var-valencia: #d54b40;
+  --var-flirt: #802c43;
+  --var-almond: #f0dfc4;
+  --var-casablanca: #f3b15c;
+  --var-glitter: #ddeaff;
+  --var-egyptian-blue: #133c99;
+  --var-brilliant-azure: #3a86ff;
+  --var-egg-sour: #fbe5c8;
+  --var-hot-curry: #79582d;
+  --var-lavender: #eaddfc;
+  --var-blue-purple: #8338ec;
+  --var-meteorite: #401c76;
+  --var-tea-green: #d2ecc4;
+  --var-mantis: #7ac750;
+  --var-myrtle: #28421a;
+  --var-piggy-pink: #ffd4e6;
+  --var-siren: #7f0037;
+  --var-vivid-raspberry: #ff026e;
+  --var-peach-schnapps: #fee2d5;
+  --var-willpower-orange: #fb5707;
+  --var-smokey-topaz: #7e2b02;
+  --var-jaffa: #e47947;
+
+  /* light mode */
+  --var-background: var(--var-sazerac);
+  --var-headings: var(--var-flirt);
+  --var-neutral-background: black;
+  --var-neutral-mid: #ddd;
+  --var-neutral-foreground: white;
+}
+
+/* dark mode */
+.dark {
+  --var-background: black;
+  --var-headings: var(--var-sazerac);
+  --var-neutral-background: white;
+  --var-neutral-mid: #333;
+  --var-neutral-foreground: black;
+}
+
+@theme {
+  --font-display: "AdvercaseFont-Regular", sans-serif;
+  --font-tertiary: "ChicagoFLF", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+
+  --color-background: var(--var-background);
+  --color-page-outline: var(--var-valencia);
+  --color-interior-border: var(--var-almond);
+  --color-headings: var(--var-headings);
+  --color-body: #000000;
+
+  --color-primary: var(--var-valencia);
+  --color-active: var(--var-flirt);
+  --color-secondary: var(--var-jaffa);
+
+  --color-nav: var(--var-valencia);
+  --color-highlighted-nav: var(--var-casablanca);
+
+  /* These colors are used for the asides and badges */
+  --color-blue-mid: var(--var-brilliant-azure);
+  --color-blue-light: var(--var-glitter);
+  --color-blue-dark: var(--var-egyptian-blue);
+  --color-blue-text: white;
+
+  --color-yellow-mid: var(--var-casablanca);
+  --color-yellow-light: var(--var-egg-sour);
+  --color-yellow-dark: var(--var-hot-curry);
+  --color-yellow-text: black;
+
+  --color-green-mid: var(--var-mantis);
+  --color-green-light: var(--var-tea-green);
+  --color-green-dark: var(--var-myrtle);
+  --color-green-text: black;
+
+  --color-pink-mid: var(--var-vivid-raspberry);
+  --color-pink-light: var(--var-piggy-pink);
+  --color-pink-dark: var(--var-siren);
+  --color-pink-text: white;
+
+  --color-purple-mid: var(--var-blue-purple);
+  --color-purple-light: var(--var-lavender);
+  --color-purple-dark: var(--var-meteorite);
+  --color-purple-text: white;
+
+  --color-orange-mid: var(--var-willpower-orange);
+  --color-orange-light: var(--var-peach-schnapps);
+  --color-orange-dark: var(--var-smokey-topaz);
+  --color-orange-text: white;
+
+  --color-neutral-mid: var(--var-neutral-mid);
+  --color-neutral-light: var(--var-neutral-background);
+  --color-neutral-dark: var(--var-neutral-foreground);
+
+  --breakpoint-hero: 1400px;
+}
+
+@utility circle {
+  @apply rounded-full;
+}
+
+@utility center {
+  @apply flex items-center justify-center;
+}
+
+@utility circle {
+  @apply rounded-full;
+}
+
+@utility size-screen {
+  @apply w-screen h-screen;
+}
+
+@utility page-title {
+  @apply font-display text-5xl mb-5;
+}
+
+@utility section-heading {
+  @apply font-display text-active text-5xl leading-tight;
+}
+
+@utility tertiary-heading {
+  @apply font-tertiary text-xl;
+}
+
+@utility rectangle-heading {
+  @apply border-1 text-center font-bold border-primary font-mono text-base uppercase text-primary leading-relaxed w-[560px] max-w-[full] absolute -top-0 left-1/2 -translate-1/2 bg-background;
+}
+
+@utility no-input-border {
+  @apply focus:!outline-0 focus:!border-0 focus:!ring-0;
+}
+
+@layer base {
+  :root {
+    --z-modal: 9999;
+    --z-overlay: 9998;
+    --z-index-dropdown: 9994;
+    --z-header: 100;
+    --z-sidebar: 50;
+  }
+
+  h1 {
+    @apply page-title text-headings;
+  }
+
+  body {
+    @apply bg-background;
+  }
+
+  .no-scroll {
+    overflow: hidden;
+  }
+
+  dt {
+    @apply bg-[url('/images/checkbox--checked.svg')] pl-10 bg-no-repeat min-h-8 min-w-8 text-xl font-tertiary text-primary;
+  }
+
+  dd {
+    @apply mb-4 pl-10 leading-none;
+  }
+
+  dd,
+  p {
+    @apply text-lg mb-8 text-active leading-relaxed font-semibold;
+    &:last-child,
+    &:last-of-type {
+      @apply mb-0;
+    }
+  }
+
+  /* form */
+  label {
+    @apply font-mono font-bold text-active bg-[url('/images/bg-dash.svg')] bg-repeat-x min-h-[2px] w-full bg-[left_bottom] block uppercase mb-3;
+  }
+
+  code {
+    @apply font-mono font-bold;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  .button {
+    &.outline {
+      @apply font-tertiary text-base lg:text-xl py-2 lg:py-4 w-full border-1 text-center border-primary text-primary rounded-full block hover:bg-primary hover:text-white;
+    }
+  }
+
+  svg {
+    @apply fill-current;
+  }
+
+  article {
+    h2 {
+      @apply font-display text-3xl leading-[1.1] mb-4 text-active;
+    }
+    h3 {
+      @apply font-tertiary text-xl mb-1 text-active;
+    }
+  }
+}
+
+@layer components {
+  .primary-cta {
+    @apply font-tertiary text-xl text-white bg-active rounded-full py-4 px-7 m-[6px] relative hover:bg-primary;
+    &:after {
+      content: "";
+      @apply absolute rounded-full border-2 border-secondary inset-[-6px] w-[calc(100%+12px)] h-[calc(100%+12px)];
+    }
+    &:hover:after {
+      @apply border-primary;
+    }
+  }
+
+  hr.plus {
+    @apply bg-[url('/images/divider--plus.svg')] bg-repeat-x w-full h-[17px] border-none;
+  }
+
+  .perfect-for-you {
+    @apply border-1 border-primary m-[6px];
+    > div {
+      @apply md:grid md:grid-cols-3;
+      > div {
+        @apply border-1 border-primary m-[6px] py-8 px-4 flex flex-col;
+        h3 {
+          @apply font-display text-4xl text-primary leading-none mb-4;
+        }
+        h4 {
+          @apply font-tertiary text-xl text-primary leading-none mb-4;
+        }
+        p {
+          @apply text-active mb-10 flex-1;
+        }
+      }
+    }
+  }
+
+  .three-column {
+    @apply grid md:grid-cols-3 border-1 border-primary m-[6px] relative [&>div]:pt-10 [&>div]:px-7 [&>div]:pb-4 md:[&>div]:border-r-1 [&>div]:border-primary;
+
+    & > div {
+      @apply border-b-1 md:border-b-0 md:border-r-1 border-primary;
+    }
+
+    & > div:last-child {
+      @apply border-b-0 md:border-r-0;
+    }
+
+    & > div h2 {
+      @apply text-4xl font-display text-primary font-normal mb-2;
+    }
+
+    & > div h3 {
+      @apply font-tertiary text-primary text-xl mb-4;
+    }
+
+    & > div p {
+      @apply mb-4;
+    }
+  }
+
+  .newsletter-wrapper {
+    background: url("/images/bg-newsletter--left.svg") no-repeat left bottom,
+      url("/images/bg-newsletter--right.svg") no-repeat right bottom;
+
+    background-size: auto 100%;
+  }
+
+  .home-hero {
+    /* tablet */
+    @media (min-width: 768px) {
+      background: url("/images/hero.png");
+      background-repeat: no-repeat;
+      background-position: right top;
+
+      /*  2x */
+      @media (min-resolution: 2dppx) {
+        background-image: url("/images/hero@2x.png");
+      }
+    }
+
+    background-size: cover;
+    @apply min-h-[900px];
+  }
+}

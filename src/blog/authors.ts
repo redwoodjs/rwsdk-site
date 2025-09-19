@@ -1,0 +1,28 @@
+export interface Author {
+  name: string;
+  role: string;
+  avatar: string;
+}
+
+export const authors: Record<string, Author> = {
+  herman: {
+    name: "Herman Stander",
+    role: "Core team developer and marketing",
+    avatar: "/images/avatar__herman.jpeg", //imageID in cloudflare
+  },
+  peter: {
+    name: "Peter Pistorius",
+    role: "Creator",
+    avatar: "/images/avatar__peter.jpeg", //imageID in cloudflare
+  },
+  justin: {
+    name: "Justin van der Merwe",
+    role: "Co-creator",
+    avatar: "9c27adaa-3e4b-4b38-34ea-70268a02d100", //imageID in cloudflare
+  },
+  amy: {
+    name: "Amy Dutton",
+    role: "Core team developer, marketing and design",
+    avatar: "f219a932-fb8a-4f09-5dff-0f262edd2200", //imageID in cloudflare
+  },
+};

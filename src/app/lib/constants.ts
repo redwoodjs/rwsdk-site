@@ -1,0 +1,30 @@
+const CONSTANTS = Object.freeze({
+  ALL_CONTRIBUTORS: "https://www.rwsdk.com/all-contributors",
+  BLOG: "https://shareware.dev/addon/ea7fd60a-4126-421c-96b1-07857bb998e0",
+  BLUESKY: "https://bsky.app/profile/redwoodjs.com",
+  BRAND_AND_LOGOS: "https://www.rwsdk.com/brand",
+  CHANGELOG: "https://shareware.dev/addon/36801fe2-2000-4777-8d77-9fd894a494bb",
+  CLOUDFLARE_DOCS: "https://www.rwsdk.com/cloudflare-docs",
+  DISCORD: "https://discord.gg/redwoodjs",
+  DOCS: "https://www.rwsdk.com/docs",
+  ETHOS: "https://www.rwsdk.com/ethos",
+  ERROR_HEADING: "Stumped!",
+  GITHUB: "https://github.com/redwoodjs/sdk",
+  LEARN: "https://learn.rwsdk.com",
+  LICENSE: "https://github.com/redwoodjs/sdk/blob/main/LICENSE.md",
+  MACHINEN: "https://machinen.com",
+  PASSKEY: "https://shareware.dev/addon/6fc38b7b-7638-4d2f-906f-4d33b433854d",
+  REDWOOD_GRAPHQL_DOCS: "https://docs.redwoodjs.com",
+  REDWOODJS: "https://redwoodjs.com",
+  REDWOODSDK: "https://www.rwsdk.com",
+  REDWOODUI: "https://redwoodui.com",
+  SHAREWARE: "https://shareware.dev",
+  SUCCESS_HEADING: "Tree-mendous!",
+  SUCCESS_MESSAGE:
+    "You're part of our community where innovation takes root and code flourishes. We're excited to share development updates that will help your projects grow strong and tall.",
+  TUTORIAL: "https://docs.rwsdk.com/tutorial/full-stack-app/setup/",
+  TWITTER: "https://x.com/redwoodjs",
+  YOUTUBE: "https://www.youtube.com/c/redwoodjs",
+});
+
+export { CONSTANTS };
